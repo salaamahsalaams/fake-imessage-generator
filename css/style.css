@@ -423,6 +423,12 @@ body {
   width: 100%;
 }
 
+.google-form-btn {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+}
+
 .suggestions-divider {
   display: flex;
   align-items: center;
