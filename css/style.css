@@ -1,0 +1,512 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0A0A0A;
+  color: #E5E5E5;
+  overflow-x: hidden;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Editor Panel ── */
+#editor-panel {
+  width: 400px;
+  min-width: 400px;
+  height: 100vh;
+  overflow-y: auto;
+  background: #1C1C1E;
+  border-right: 1px solid #333;
+  padding: 24px;
+}
+
+#editor-panel h1 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #FFF;
+}
+
+.editor-section {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #333;
+}
+
+.editor-section:last-child {
+  border-bottom: none;
+}
+
+.editor-section h2 {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8E8E93;
+  margin-bottom: 12px;
+}
+
+.badge {
+  display: inline-block;
+  background: #007AFF;
+  color: #FFF;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 10px;
+  vertical-align: middle;
+}
+
+/* ── Form Elements ── */
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #AEAEB2;
+  margin-bottom: 6px;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+  width: 100%;
+  background: #2C2C2E;
+  border: 1px solid #3A3A3C;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #FFF;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+  border-color: #007AFF;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.form-group input[type="range"] {
+  width: 100%;
+  accent-color: #007AFF;
+}
+
+.form-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── Toggle Buttons ── */
+.toggle-group {
+  display: flex;
+  gap: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #3A3A3C;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  border: none;
+  background: #2C2C2E;
+  color: #8E8E93;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle-btn:not(:last-child) {
+  border-right: 1px solid #3A3A3C;
+}
+
+.toggle-btn.active {
+  background: #007AFF;
+  color: #FFF;
+}
+
+.toggle-btn:hover:not(.active) {
+  background: #3A3A3C;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex: 1;
+}
+
+.btn-primary {
+  background: #007AFF;
+  color: #FFF;
+}
+
+.btn-primary:hover {
+  background: #0063D1;
+}
+
+.btn-primary:disabled {
+  background: #333;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #2C2C2E;
+  color: #E5E5E5;
+  border: 1px solid #3A3A3C;
+}
+
+.btn-secondary:hover {
+  background: #3A3A3C;
+}
+
+.btn-success {
+  background: #34C759;
+  color: #FFF;
+}
+
+.btn-success:hover {
+  background: #2AA548;
+}
+
+.btn-success:disabled {
+  background: #333;
+  color: #666;
+  cursor: not-allowed;
+}
+
+/* ── Message List ── */
+.message-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.empty-state {
+  color: #636366;
+  font-size: 13px;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.message-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #2C2C2E;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  cursor: grab;
+  transition: background 0.15s;
+}
+
+.message-item:hover {
+  background: #3A3A3C;
+}
+
+.message-item.dragging {
+  opacity: 0.5;
+}
+
+.message-item.drag-over {
+  border-top: 2px solid #007AFF;
+}
+
+.drag-handle {
+  color: #636366;
+  font-size: 14px;
+  cursor: grab;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.msg-type-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.msg-type-badge.sent {
+  background: #007AFF;
+  color: #FFF;
+}
+
+.msg-type-badge.received {
+  background: #E9E9EB;
+  color: #000;
+}
+
+.msg-type-badge.image-badge {
+  font-size: 10px;
+}
+
+.msg-preview {
+  flex: 1;
+  font-size: 13px;
+  color: #AEAEB2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #FF453A;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.delete-btn:hover {
+  background: rgba(255, 69, 58, 0.15);
+}
+
+/* ── Recording Status ── */
+.recording-status {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(255, 69, 58, 0.12);
+  border: 1px solid rgba(255, 69, 58, 0.3);
+  border-radius: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #FF453A;
+}
+
+.recording-status.visible {
+  display: flex;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 69, 58, 0.3);
+  border-top-color: #FF453A;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Preview Panel ── */
+#preview-panel {
+  flex: 1;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0A0A0A;
+  overflow: hidden;
+  position: relative;
+}
+
+#canvas-container {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+}
+
+#phone-canvas {
+  display: block;
+  transform-origin: top left;
+}
+
+/* ── Scrollbar styling ── */
+#editor-panel::-webkit-scrollbar,
+.message-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+#editor-panel::-webkit-scrollbar-track,
+.message-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#editor-panel::-webkit-scrollbar-thumb,
+.message-list::-webkit-scrollbar-thumb {
+  background: #3A3A3C;
+  border-radius: 3px;
+}
+
+/* ── Suggestions Anchor Link ── */
+.suggestions-anchor {
+  display: block;
+  text-align: center;
+  padding: 12px 0 4px;
+  font-size: 13px;
+  color: #007AFF;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.suggestions-anchor:hover {
+  color: #409CFF;
+}
+
+/* ── Suggestions Section ── */
+#suggestions {
+  background: #1C1C1E;
+  border-top: 1px solid #333;
+  padding: 48px 24px;
+}
+
+.suggestions-inner {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.suggestions-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #FFF;
+  margin-bottom: 8px;
+}
+
+.suggestions-desc {
+  font-size: 14px;
+  color: #8E8E93;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.suggestion-form .form-group label .optional {
+  color: #636366;
+  font-weight: 400;
+}
+
+.suggestion-submit-btn {
+  width: 100%;
+}
+
+.suggestions-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+  color: #636366;
+  font-size: 13px;
+}
+
+.suggestions-divider::before,
+.suggestions-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #333;
+}
+
+.view-suggestions-btn {
+  width: 100%;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  #app {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+  #editor-panel {
+    width: 100%;
+    min-width: unset;
+    height: auto;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid #333;
+  }
+  #preview-panel {
+    height: 70vh;
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 600px) {
+  #editor-panel {
+    padding: 16px;
+  }
+  #editor-panel h1 {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+  .editor-section {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+  }
+  .form-row {
+    flex-direction: column;
+  }
+  .btn {
+    width: 100%;
+  }
+  #preview-panel {
+    height: 60vh;
+    min-height: 350px;
+  }
+  #suggestions {
+    padding: 32px 16px;
+  }
+  .suggestions-title {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  #editor-panel {
+    padding: 12px;
+  }
+  .toggle-btn {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+  .editor-section h2 {
+    font-size: 12px;
+  }
+}

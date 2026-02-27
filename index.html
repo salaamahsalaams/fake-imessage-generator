@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fake iMessage Story Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Editor Panel -->
+    <div id="editor-panel">
+      <h1>iMessage Story Generator</h1>
+
+      <section class="editor-section">
+        <h2>Settings</h2>
+        <div class="form-group">
+          <label for="contact-name">Contact Name</label>
+          <input type="text" id="contact-name" value="John Appleseed" placeholder="Contact name">
+        </div>
+        <div class="form-group">
+          <label for="status-time">Status Bar Time</label>
+          <input type="text" id="status-time" value="9:41" placeholder="9:41">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Theme</label>
+            <div class="toggle-group">
+              <button class="toggle-btn active" data-theme="light">Light</button>
+              <button class="toggle-btn" data-theme="dark">Dark</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Bubble Color</label>
+            <div class="toggle-group">
+              <button class="toggle-btn active" data-color="blue">iMessage</button>
+              <button class="toggle-btn" data-color="green">SMS</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="editor-section">
+        <h2>Add Message</h2>
+        <div class="form-group">
+          <textarea id="msg-text" rows="3" placeholder="Type a message..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Sender</label>
+          <div class="toggle-group">
+            <button class="toggle-btn active" data-sender="sent">You (Right)</button>
+            <button class="toggle-btn" data-sender="received">Them (Left)</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <button id="add-msg-btn" class="btn btn-primary">Add Text</button>
+          <label class="btn btn-secondary" id="add-img-label">
+            Add Image
+            <input type="file" id="add-img-input" accept="image/*" hidden>
+          </label>
+        </div>
+      </section>
+
+      <section class="editor-section">
+        <h2>Messages <span id="msg-count" class="badge">0</span></h2>
+        <div id="message-list" class="message-list">
+          <p class="empty-state">No messages yet. Add one above.</p>
+        </div>
+      </section>
+
+      <section class="editor-section">
+        <h2>Playback</h2>
+        <div class="form-group">
+          <label for="speed-slider">Speed: <span id="speed-value">1.0x</span></label>
+          <input type="range" id="speed-slider" min="0.5" max="3" step="0.25" value="1">
+        </div>
+        <div class="form-row">
+          <button id="play-btn" class="btn btn-primary">Play Preview</button>
+          <button id="download-btn" class="btn btn-success">Download Video</button>
+        </div>
+        <div id="recording-status" class="recording-status">
+          <div class="spinner"></div>
+          <span>Recording... <span id="recording-progress">0%</span></span>
+        </div>
+      </section>
+
+      <a href="#suggestions" class="suggestions-anchor">Have feedback? Share it below</a>
+    </div>
+
+    <!-- Preview Panel -->
+    <div id="preview-panel">
+      <div id="canvas-container">
+        <canvas id="phone-canvas" width="1080" height="1920"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suggestions Section -->
+  <section id="suggestions">
+    <div class="suggestions-inner">
+      <h2 class="suggestions-title">Suggestions & Feedback</h2>
+      <p class="suggestions-desc">Got an idea to make this tool better? I'd love to hear it! Submit your suggestion and it'll be posted as a GitHub issue.</p>
+
+      <form id="suggestion-form" class="suggestion-form">
+        <div class="form-group">
+          <label for="suggestion-name">Name <span class="optional">(optional)</span></label>
+          <input type="text" id="suggestion-name" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label for="suggestion-text">Suggestion</label>
+          <textarea id="suggestion-text" rows="4" placeholder="Describe your idea or feature request..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary suggestion-submit-btn">Submit on GitHub</button>
+      </form>
+
+      <div class="suggestions-divider"><span>or</span></div>
+
+      <a id="view-suggestions-link" href="#" target="_blank" class="btn btn-secondary view-suggestions-btn">
+        View All Suggestions on GitHub
+      </a>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/webm-muxer@5.0.2/build/webm-muxer.js"></script>
+  <script src="js/sounds.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/animator.js"></script>
+  <script src="js/recorder.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+  (function () {
+    var REPO_URL = '';
+
+    var form = document.getElementById('suggestion-form');
+    var issuesLink = document.getElementById('view-suggestions-link');
+
+    if (REPO_URL) {
+      issuesLink.href = REPO_URL + '/issues?q=label%3Asuggestion';
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = document.getElementById('suggestion-text').value.trim();
+      var name = document.getElementById('suggestion-name').value.trim();
+      if (!text) return;
+
+      var title = 'Suggestion: ' + text.substring(0, 60);
+      var body = text;
+      if (name) body += '\n\n\u2014 ' + name;
+
+      if (REPO_URL) {
+        var url = REPO_URL + '/issues/new?' +
+          'title=' + encodeURIComponent(title) +
+          '&body=' + encodeURIComponent(body) +
+          '&labels=suggestion';
+        window.open(url, '_blank');
+      } else {
+        alert('GitHub repository not configured yet.');
+      }
+
+      document.getElementById('suggestion-text').value = '';
+      document.getElementById('suggestion-name').value = '';
+    });
+  })();
+  </script>
+</body>
+</html>
