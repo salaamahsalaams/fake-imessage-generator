@@ -104,28 +104,8 @@
       <h2 class="suggestions-title">Suggestions & Feedback</h2>
       <p class="suggestions-desc">Got an idea to make this tool better? I'd love to hear it!</p>
 
-      <form id="suggestion-form" class="suggestion-form">
-        <div class="form-group">
-          <label for="suggestion-name">Name <span class="optional">(optional)</span></label>
-          <input type="text" id="suggestion-name" placeholder="Your name">
-        </div>
-        <div class="form-group">
-          <label for="suggestion-text">Suggestion</label>
-          <textarea id="suggestion-text" rows="4" placeholder="Describe your idea or feature request..." required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary suggestion-submit-btn">Submit on GitHub</button>
-      </form>
-
-      <div class="suggestions-divider"><span>Don't have GitHub?</span></div>
-
       <a href="https://forms.gle/oBwdmVE1CrPTTG6u5" target="_blank" class="btn btn-primary suggestion-submit-btn google-form-btn">
-        Submit via Google Form
-      </a>
-
-      <div class="suggestions-divider"><span>or</span></div>
-
-      <a id="view-suggestions-link" href="#" target="_blank" class="btn btn-secondary view-suggestions-btn">
-        View All Suggestions on GitHub
+        Submit Suggestion
       </a>
     </div>
   </section>
@@ -136,41 +116,5 @@
   <script src="js/animator.js"></script>
   <script src="js/recorder.js"></script>
   <script src="js/app.js"></script>
-  <script>
-  (function () {
-    var REPO_URL = 'https://github.com/salaamahsalaams/fake-imessage-generator';
-
-    var form = document.getElementById('suggestion-form');
-    var issuesLink = document.getElementById('view-suggestions-link');
-
-    if (REPO_URL) {
-      issuesLink.href = REPO_URL + '/issues?q=label%3Asuggestion';
-    }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var text = document.getElementById('suggestion-text').value.trim();
-      var name = document.getElementById('suggestion-name').value.trim();
-      if (!text) return;
-
-      var title = 'Suggestion: ' + text.substring(0, 60);
-      var body = text;
-      if (name) body += '\n\n\u2014 ' + name;
-
-      if (REPO_URL) {
-        var url = REPO_URL + '/issues/new?' +
-          'title=' + encodeURIComponent(title) +
-          '&body=' + encodeURIComponent(body) +
-          '&labels=suggestion';
-        window.open(url, '_blank');
-      } else {
-        alert('GitHub repository not configured yet.');
-      }
-
-      document.getElementById('suggestion-text').value = '';
-      document.getElementById('suggestion-name').value = '';
-    });
-  })();
-  </script>
 </body>
 </html>

@@ -414,40 +414,9 @@ body {
   margin-bottom: 24px;
 }
 
-.suggestion-form .form-group label .optional {
-  color: #636366;
-  font-weight: 400;
-}
-
 .suggestion-submit-btn {
   width: 100%;
-}
-
-.google-form-btn {
   display: block;
-  text-decoration: none;
-  text-align: center;
-}
-
-.suggestions-divider {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 20px 0;
-  color: #636366;
-  font-size: 13px;
-}
-
-.suggestions-divider::before,
-.suggestions-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: #333;
-}
-
-.view-suggestions-btn {
-  width: 100%;
   text-decoration: none;
   text-align: center;
 }
